@@ -3,7 +3,6 @@ import useSWR from 'swr'
 import { Header } from './components/Header/Header'
 import { GameGrid } from './components/GameGrid/GameGrid'
 import { useUrlParamState } from './hooks/useUrlParamState'
-import './App.css'
 
 const fetcher = (url: string) => fetch(url).then((res) => {
   if (!res.ok) throw new Error('Failed to fetch')
@@ -39,7 +38,7 @@ function App() {
   const appids = profileData?.response?.games?.map(game => game.appid) || []
 
   return (
-    <div className="app-container">
+    <div className="flex flex-col min-h-screen w-full">
       <Header
         hasSearched={!!steamId}
         inputValue={inputSteamId}
@@ -47,9 +46,9 @@ function App() {
         onSearch={handleSearch}
       />
 
-      <main>
+      <main className="flex-1 max-w-app w-full mx-auto p-8 tablet:p-8 max-tablet:p-4">
         {error && (
-          <div className="error-state">
+          <div className="text-center py-16 text-text-secondary">
             <p>Could not load profile. Please check the Steam ID.</p>
           </div>
         )}

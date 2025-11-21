@@ -4,7 +4,6 @@ import { useUrlParamState } from '../../hooks/useUrlParamState'
 import { GameCard } from '../GameCard/GameCard'
 import { Toolbar } from '../Toolbar/Toolbar'
 import { InfiniteLoader } from '../InfiniteLoader/InfiniteLoader'
-import './GameGrid.css'
 
 interface GameGridProps {
   appids: number[]
@@ -68,7 +67,7 @@ export function GameGrid({ appids }: GameGridProps) {
         showPagination={!isMobile}
       />
 
-      <div className="game-grid">
+      <div className="grid gap-6 grid-cols-1 w-full max-w-full mx-auto tablet:grid-cols-2 tablet:max-w-[768px] desktop:grid-cols-3 desktop:max-w-wide">
         {displayedAppids.map((appid) => (
           <GameCard key={appid} appid={appid} />
         ))}

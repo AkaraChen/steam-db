@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import './InfiniteLoader.css'
 
 interface InfiniteLoaderProps {
   onLoadMore: () => void
@@ -36,10 +35,10 @@ export function InfiniteLoader({ onLoadMore, hasMore, isLoading }: InfiniteLoade
   if (!hasMore) return null
 
   return (
-    <div ref={observerRef} className="infinite-loader">
+    <div ref={observerRef} className="min-h-[100px] flex items-center justify-center my-8">
       {isLoading && (
-        <div className="loader-spinner">
-          <div className="spinner"></div>
+        <div className="text-center text-text-secondary">
+          <div className="w-10 h-10 border-[3px] border-bg-card-hover border-t-accent rounded-full mx-auto mb-4 animate-spin"></div>
           <p>Loading more...</p>
         </div>
       )}
