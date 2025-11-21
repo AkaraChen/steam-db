@@ -15,6 +15,7 @@ header.hero {
   border: none;
   padding: 15vh 0 2rem;
   backdrop-filter: none;
+  width: 100%;
 }
 
 .header-content {
