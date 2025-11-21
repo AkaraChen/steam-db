@@ -54,26 +54,6 @@ main {
   padding: 2rem;
 }
 
-/* Grid */
-.game-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: 1fr;
-  width: 100%;
-}
-
-@media (min-width: 768px) {
-  .game-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .game-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 /* Loading & Error States */
 .loading-state, .error-state {
   text-align: center;
