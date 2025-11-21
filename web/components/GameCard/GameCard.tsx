@@ -1,6 +1,6 @@
 import useSWR from 'swr'
-import { SkeletonCard } from './SkeletonCard'
 import './GameCard.css'
+import './SkeletonCard.css'
 
 const fetcher = (url: string) => fetch(url).then((res) => {
   if (!res.ok) throw new Error('Failed to fetch')
@@ -17,20 +17,38 @@ export function GameCard({ appid }: GameCardProps) {
     fetcher
   )
 
-  if (isLoading) return <SkeletonCard />
-  if (error) return (
-    <div className="game-card error">
-      <span>Failed to load</span>
-    </div>
-  )
+  if (isLoading) {
+    return (
+      <div className="game-card skeleton">
+        <div className="card-image-wrapper">
+          <div className="skeleton-image" />
+        </div>
+        <div className="game-info">
+          <div className="skeleton-text title" />
+          <div className="skeleton-text desc" />
+          <div className="skeleton-text desc short" />
+        </div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="game-card error">
+        <span>Failed to load</span>
+      </div>
+    )
+  }
 
   const gameData = data?.[appid]?.data
 
-  if (!gameData) return (
-    <div className="game-card error">
-      <span>No data</span>
-    </div>
-  )
+  if (!gameData) {
+    return (
+      <div className="game-card error">
+        <span>No data</span>
+      </div>
+    )
+  }
 
   return (
     <div className="game-card fade-in">

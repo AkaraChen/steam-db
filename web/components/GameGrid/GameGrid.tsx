@@ -6,15 +6,8 @@ import { Toolbar } from '../Toolbar/Toolbar'
 import { InfiniteLoader } from '../InfiniteLoader/InfiniteLoader'
 import './GameGrid.css'
 
-interface Game {
-  appid: number
-  name: string
-  playtime_forever: number
-  img_icon_url: string
-}
-
 interface GameGridProps {
-  games: Game[]
+  appids: number[]
 }
 
 const ITEMS_PER_PAGE = {
@@ -23,30 +16,30 @@ const ITEMS_PER_PAGE = {
   desktop: 9,    // 3 columns × 3 rows
 }
 
-export function GameGrid({ games }: GameGridProps) {
+export function GameGrid({ appids }: GameGridProps) {
   const breakpoint = useBreakpoint()
   const [page, setPage] = useUrlParamState<number>('page', 0)
   const [loadedCount, setLoadedCount] = useState(ITEMS_PER_PAGE[breakpoint])
 
-  // Reset page when games list changes
+  // Reset page when appids list changes
   useEffect(() => {
     setPage(0)
-  }, [games.length, setPage])
+  }, [appids.length, setPage])
 
   const isMobile = breakpoint === 'mobile'
   const itemsPerPage = ITEMS_PER_PAGE[breakpoint]
 
   // Mobile: show progressively loaded items
   // Tablet/Desktop: show paginated items
-  const displayedGames = isMobile 
-    ? games.slice(0, loadedCount)
-    : games.slice(page * itemsPerPage, (page + 1) * itemsPerPage)
+  const displayedAppids = isMobile
+    ? appids.slice(0, loadedCount)
+    : appids.slice(page * itemsPerPage, (page + 1) * itemsPerPage)
 
-  const totalPages = Math.ceil(games.length / itemsPerPage)
-  const hasMore = loadedCount < games.length
+  const totalPages = Math.ceil(appids.length / itemsPerPage)
+  const hasMore = loadedCount < appids.length
 
   const handleLoadMore = () => {
-    setLoadedCount(prev => Math.min(prev + ITEMS_PER_PAGE.mobile, games.length))
+    setLoadedCount(prev => Math.min(prev + ITEMS_PER_PAGE.mobile, appids.length))
   }
 
   const handlePrevious = () => {
@@ -67,7 +60,7 @@ export function GameGrid({ games }: GameGridProps) {
   return (
     <>
       <Toolbar
-        totalGames={games.length}
+        totalGames={appids.length}
         currentPage={page}
         totalPages={totalPages}
         onPrevious={handlePrevious}
@@ -76,8 +69,8 @@ export function GameGrid({ games }: GameGridProps) {
       />
 
       <div className="game-grid">
-        {displayedGames.map((game) => (
-          <GameCard key={game.appid} appid={game.appid} />
+        {displayedAppids.map((appid) => (
+          <GameCard key={appid} appid={appid} />
         ))}
       </div>
 

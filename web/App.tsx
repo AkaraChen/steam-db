@@ -2,7 +2,6 @@ import { useState } from 'react'
 import useSWR from 'swr'
 import { Header } from './components/Header/Header'
 import { GameGrid } from './components/GameGrid/GameGrid'
-import { SkeletonCard } from './components/GameCard/SkeletonCard'
 import { useUrlParamState } from './hooks/useUrlParamState'
 import './App.css'
 
@@ -27,7 +26,7 @@ function App() {
   const [steamId, setSteamId] = useUrlParamState<string>('steamid', '')
   const [inputSteamId, setInputSteamId] = useState<string>(steamId)
 
-  const { data: profileData, error, isLoading } = useSWR<ProfileResponse>(
+  const { data: profileData, error } = useSWR<ProfileResponse>(
     steamId ? `/api/profile/${steamId}` : null,
     fetcher
   )
@@ -37,7 +36,7 @@ function App() {
     setSteamId(inputSteamId)
   }
 
-  const games = profileData?.response?.games || []
+  const appids = profileData?.response?.games?.map(game => game.appid) || []
 
   return (
     <div className="app-container">
@@ -49,22 +48,14 @@ function App() {
       />
 
       <main>
-        {isLoading && (
-          <div className="game-grid">
-            {Array.from({ length: 9 }).map((_, i) => (
-              <SkeletonCard key={i} />
-            ))}
-          </div>
-        )}
-        
         {error && (
           <div className="error-state">
             <p>Could not load profile. Please check the Steam ID.</p>
           </div>
         )}
-        
-        {!isLoading && !error && games.length > 0 && (
-          <GameGrid games={games} />
+
+        {!error && appids.length > 0 && (
+          <GameGrid appids={appids} />
         )}
       </main>
     </div>
