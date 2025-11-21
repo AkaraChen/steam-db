@@ -1,3 +1,4 @@
+import './GameCard.css'
 import './SkeletonCard.css'
 
 export function SkeletonCard() {
