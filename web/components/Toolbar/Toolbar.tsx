@@ -16,7 +16,7 @@ export function Toolbar({
   showPagination = true
 }: ToolbarProps) {
   return (
-    <div className="flex justify-between items-center mb-8 pb-4 border-b border-border max-tablet:flex-col max-tablet:items-start max-tablet:gap-4">
+    <div className="flex justify-between items-center mb-8 max-tablet:flex-col max-tablet:items-start max-tablet:gap-4">
       <div className="text-text-secondary text-[0.9rem] font-medium">
         <span>{totalGames} Games Owned</span>
       </div>

@@ -49,7 +49,12 @@ export function GameCard({ appid }: GameCardProps) {
   }
 
   return (
-    <div className="relative w-full bg-bg-card border border-border rounded overflow-hidden transition-all duration-200 flex flex-col animate-fade-in hover:-translate-y-1 hover:shadow-card hover:border-accent">
+    <a
+      href={`https://store.steampowered.com/app/${appid}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative w-full bg-bg-card border border-border rounded overflow-hidden transition-all duration-200 flex flex-col animate-fade-in hover:-translate-y-1 hover:shadow-card hover:border-accent cursor-pointer text-text-primary"
+    >
       <div className="w-full aspect-video bg-black overflow-hidden shrink-0 group">
         <img
           src={gameData.header_image}
@@ -66,6 +71,6 @@ export function GameCard({ appid }: GameCardProps) {
           {gameData.short_description}
         </p>
       </div>
-    </div>
+    </a>
   )
 }
