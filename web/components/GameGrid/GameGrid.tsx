@@ -67,7 +67,7 @@ export function GameGrid({ appids }: GameGridProps) {
         showPagination={!isMobile}
       />
 
-      <div className="grid gap-6 grid-cols-1 w-full max-w-full mx-auto tablet:grid-cols-2 tablet:max-w-[768px] desktop:grid-cols-3 desktop:max-w-wide">
+      <div className="grid gap-6 grid-cols-1 w-full mx-auto tablet:grid-cols-2 desktop:grid-cols-3">
         {displayedAppids.map((appid) => (
           <GameCard key={appid} appid={appid} />
         ))}
