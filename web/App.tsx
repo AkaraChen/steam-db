@@ -2,6 +2,7 @@ import { useState } from 'react'
 import useSWR from 'swr'
 import { Header } from './components/Header/Header'
 import { GameGrid } from './components/GameGrid/GameGrid'
+import { SkeletonCard } from './components/GameCard/SkeletonCard'
 import { useUrlParamState } from './hooks/useUrlParamState'
 import './App.css'
 
@@ -49,9 +50,10 @@ function App() {
 
       <main>
         {isLoading && (
-          <div className="loading-state">
-            <div className="spinner"></div>
-            <p>Fetching profile...</p>
+          <div className="game-grid">
+            {Array.from({ length: 9 }).map((_, i) => (
+              <SkeletonCard key={i} />
+            ))}
           </div>
         )}
         
