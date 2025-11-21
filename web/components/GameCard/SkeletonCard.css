@@ -1,9 +1,15 @@
 .skeleton {
   pointer-events: none;
+  min-height: 400px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .skeleton-image {
-  aspect-ratio: 16/9;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio - same as card-image-wrapper */
+  position: relative;
   background: var(--bg-card-hover);
   animation: pulse 1.5s infinite;
 }
@@ -17,17 +23,20 @@
 }
 
 .skeleton-text.title {
-  height: 1.2rem;
+  height: 2.8em; /* Match h3 fixed height */
   width: 70%;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .skeleton-text.desc {
   width: 100%;
+  height: 1.2em;
 }
 
 .skeleton-text.short {
   width: 60%;
+  height: 1.2em;
+  margin-bottom: 0;
 }
 
 @keyframes pulse {
