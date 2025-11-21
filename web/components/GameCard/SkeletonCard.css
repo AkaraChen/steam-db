@@ -1,0 +1,37 @@
+.skeleton {
+  pointer-events: none;
+}
+
+.skeleton-image {
+  aspect-ratio: 16/9;
+  background: var(--bg-card-hover);
+  animation: pulse 1.5s infinite;
+}
+
+.skeleton-text {
+  height: 0.8rem;
+  background: var(--bg-card-hover);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  animation: pulse 1.5s infinite;
+}
+
+.skeleton-text.title {
+  height: 1.2rem;
+  width: 70%;
+  margin-bottom: 1rem;
+}
+
+.skeleton-text.desc {
+  width: 100%;
+}
+
+.skeleton-text.short {
+  width: 60%;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
